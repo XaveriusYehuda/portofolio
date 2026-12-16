@@ -1,0 +1,21 @@
+name: Sync to Private Repo
+
+on:
+  push:
+    branches:
+      - main # Ganti menjadi 'master' jika branch utama Anda adalah master
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Public Repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Mengambil seluruh riwayat commit
+
+      - name: Push to Private Repo
+        env:
+          PAT: ${{ secrets.PRIVATE_REPO_TOKEN }}
+        run: |
+          git push https://x-access-token:${PAT}@https://github.com/XaveriusYehuda/portofolio-2026.git HEAD:main --force
