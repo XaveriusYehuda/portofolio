@@ -3,7 +3,7 @@ name: Sync to Private Repo
 on:
   push:
     branches:
-      - main # Ganti menjadi 'master' jika branch utama Anda adalah master
+      - main
 
 permissions:
   contents: read
@@ -15,10 +15,15 @@ jobs:
       - name: Checkout Public Repo
         uses: actions/checkout@v5
         with:
-          fetch-depth: 0 # Mengambil seluruh riwayat commit
+          fetch-depth: 0
+          persist-credentials: false  # penting: jangan simpan GITHUB_TOKEN
 
       - name: Push to Private Repo
         env:
           PAT: ${{ secrets.PRIVATE_REPO_TOKEN }}
         run: |
-          git push https://x-access-token:${PAT}@github.com/XaveriusYehuda/portofolio-2026 HEAD:main --force
+          if [ -z "$PAT" ]; then
+            echo "Secret PRIVATE_REPO_TOKEN kosong atau tidak ditemukan"
+            exit 1
+          fi
+          git push "https://x-access-token:${PAT}@github.com/XaveriusYehuda/portofolio-2026.git" HEAD:main --force
