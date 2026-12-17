@@ -10,6 +10,8 @@ permissions:
 
 jobs:
   sync:
+    # Hanya jalan di repo public, abaikan jika ikut tersalin ke repo private
+    if: github.repository == 'XaveriusYehuda/portofolio'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Public Repo
